@@ -1,0 +1,10 @@
+CREATE EXTENSION IF NOT EXISTS pgcrypto;
+CREATE TABLE IF NOT EXISTS admin_users (id UUID PRIMARY KEY DEFAULT gen_random_uuid(), email TEXT NOT NULL UNIQUE, password_hash TEXT NOT NULL, created_at TIMESTAMPTZ NOT NULL DEFAULT now());
+CREATE TABLE IF NOT EXISTS services (id UUID PRIMARY KEY DEFAULT gen_random_uuid(), title TEXT NOT NULL, category TEXT NOT NULL DEFAULT 'Construção civil', description TEXT NOT NULL, pricing_unit TEXT NOT NULL DEFAULT 'serviço' CHECK (pricing_unit IN ('m²','metro linear','serviço')), price NUMERIC(12,2), estimated_days INTEGER, work_type TEXT NOT NULL DEFAULT 'completo' CHECK (work_type IN ('completo','acabamento','ambos')), active BOOLEAN NOT NULL DEFAULT true, created_at TIMESTAMPTZ NOT NULL DEFAULT now(), updated_at TIMESTAMPTZ NOT NULL DEFAULT now());
+CREATE TABLE IF NOT EXISTS media (id UUID PRIMARY KEY DEFAULT gen_random_uuid(), service_id UUID REFERENCES services(id) ON DELETE SET NULL, media_type TEXT NOT NULL CHECK (media_type IN ('image','video')), file_url TEXT NOT NULL, caption TEXT, created_at TIMESTAMPTZ NOT NULL DEFAULT now());
+ALTER TABLE media ADD COLUMN IF NOT EXISTS file_data BYTEA;
+ALTER TABLE media ADD COLUMN IF NOT EXISTS mime_type TEXT;
+ALTER TABLE media ADD COLUMN IF NOT EXISTS original_name TEXT;
+CREATE TABLE IF NOT EXISTS site_settings (key TEXT PRIMARY KEY, value TEXT NOT NULL, updated_at TIMESTAMPTZ NOT NULL DEFAULT now());
+CREATE TABLE IF NOT EXISTS customer_messages (id UUID PRIMARY KEY DEFAULT gen_random_uuid(), name TEXT NOT NULL, phone TEXT NOT NULL, message TEXT NOT NULL, created_at TIMESTAMPTZ NOT NULL DEFAULT now());
+INSERT INTO site_settings(key,value) VALUES ('professional_name','Iudeu Construtor Civil'),('whatsapp',''),('instagram',''),('facebook',''),('bio','Serviços de construção civil, reformas, alvenaria, carpintaria e acabamento.') ON CONFLICT (key) DO NOTHING;
