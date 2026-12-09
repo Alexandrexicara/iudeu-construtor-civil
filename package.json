@@ -2,7 +2,7 @@
   "name": "iudeu-construtor-civil",
   "version": "1.0.0",
   "private": true,
-  "description": "Site profissional Iudeu Construtor Civil",
+  "description": "Site profissional Ildeu Construtor Civil",
   "main": "server.js",
   "scripts": {
     "start": "node server.js"
