@@ -24,7 +24,8 @@ async function init(){
  ALTER TABLE media ADD COLUMN IF NOT EXISTS original_name TEXT;
  CREATE TABLE IF NOT EXISTS site_settings(key TEXT PRIMARY KEY,value TEXT NOT NULL,updated_at TIMESTAMPTZ DEFAULT now());
  CREATE TABLE IF NOT EXISTS customer_messages(id UUID PRIMARY KEY DEFAULT gen_random_uuid(),name TEXT NOT NULL,phone TEXT NOT NULL,message TEXT NOT NULL,created_at TIMESTAMPTZ DEFAULT now());`);
- await pool.query(`INSERT INTO site_settings(key,value) VALUES ('professional_name','Iudeu Construtor Civil'),('whatsapp',''),('instagram',''),('facebook',''),('bio','Serviços de construção civil, reformas, alvenaria, carpintaria e acabamento.') ON CONFLICT(key) DO NOTHING`);
+ await pool.query(`INSERT INTO site_settings(key,value) VALUES ('professional_name','Ludeu Construtor Civil'),('whatsapp',''),('instagram',''),('facebook',''),('bio','Serviços de construção civil, reformas, alvenaria, carpintaria e acabamento.') ON CONFLICT(key) DO NOTHING`);
+ await pool.query("UPDATE site_settings SET value='Ludeu Construtor Civil',updated_at=now() WHERE key='professional_name' AND value='Iudeu Construtor Civil'");
  if(process.env.ADMIN_EMAIL&&process.env.ADMIN_PASSWORD){
   const email=process.env.ADMIN_EMAIL.toLowerCase().trim();
   const hash=await bcrypt.hash(process.env.ADMIN_PASSWORD,12);
@@ -52,4 +53,4 @@ app.get('/api/admin/messages',async(req,res)=>{const q=await pool.query('SELECT 
 app.get('/admin-login.html',(req,res)=>res.sendFile(path.join(__dirname,'public','admin-login.html')));
 app.get('/painel.html',(req,res)=>res.sendFile(path.join(__dirname,'public','painel.html')));
 app.use((err,req,res,next)=>{console.error(err);res.status(500).json({error:'Erro interno do servidor.'});});
-init().then(()=>app.listen(PORT,()=>console.log('Iudeu Construtor Civil ativo na porta '+PORT))).catch(e=>{console.error('Falha ao iniciar:',e);process.exit(1);});
+init().then(()=>app.listen(PORT,()=>console.log('Ludeu Construtor Civil ativo na porta '+PORT))).catch(e=>{console.error('Falha ao iniciar:',e);process.exit(1);});
